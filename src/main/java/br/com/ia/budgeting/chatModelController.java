@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class chatModelController {
     private final OpenAiChatModel openAiChatModel;
+    // Microsoft
+    // Anthropic
 
     public chatModelController(OpenAiChatModel openAiChatModel) {
         this.openAiChatModel = openAiChatModel;
