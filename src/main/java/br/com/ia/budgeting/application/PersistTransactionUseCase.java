@@ -1,21 +1,23 @@
-package br.com.ia.budgeting.application;
+    package br.com.ia.budgeting.application;
 
-import br.com.ia.budgeting.application.input.PersistTransactionInput;
-import br.com.ia.budgeting.application.output.TransactionOutput;
-import br.com.ia.budgeting.domain.Transaction;
-import br.com.ia.budgeting.domain.TransactionRepository;
+    import br.com.ia.budgeting.application.input.PersistTransactionInput;
+    import br.com.ia.budgeting.application.output.TransactionOutput;
+    import br.com.ia.budgeting.domain.Transaction;
+    import br.com.ia.budgeting.domain.TransactionRepository;
+    import org.springframework.stereotype.Service;
 
-public class PersistTransactionUseCase {
-    private final transient TransactionRepository transactionRepository;
+    @Service
+    public class PersistTransactionUseCase {
+        private final TransactionRepository transactionRepository;
 
-    public PersistTransactionUseCase(TransactionRepository transactionRepository) {
-        this.transactionRepository = transactionRepository;
+        public PersistTransactionUseCase(TransactionRepository transactionRepository) {
+            this.transactionRepository = transactionRepository;
+        }
+
+        public TransactionOutput execute(PersistTransactionInput input) {
+            var transaction = transactionRepository.save(
+                    new Transaction(input.description(), input.amount(), input.category()));
+
+            return TransactionOutput.from(transaction);
+        }
     }
-
-    public TransactionOutput execute(PersistTransactionInput input) {
-        var transaction = transactionRepository.save(
-                new Transaction(input.description(), input.amount(), input.category()));
-
-        return TransactionOutput.from(transaction);
-    }
-}
